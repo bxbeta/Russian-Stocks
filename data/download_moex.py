@@ -14,11 +14,17 @@ context.verify_mode = ssl.CERT_NONE
 
 BASE_URL = "https://iss.moex.com/iss/engines/stock/markets"
 
-LIQUID_STOCKS = ['SBER', 'VTBR', 'MOEX', 'BSPB', 'LKOH', 'ROSN', 'GAZP', 'NVTK', 'SNGS', 'TATN',
-        'GMKN', 'CHMF', 'NLMK', 'MAGN', 'PLZL', 'MTSS', 'RTKM', 'MGNT', 'AFLT', 'HYDR', 'IMOEX']
+LIQUID_STOCKS = [
+    "SBER", "VTBR", "MOEX", "BSPB", "LKOH",  # Сбербанк, ВТБ, Московская биржа, Банк «Санкт-Петербург», ЛУКОЙЛ
+    "ROSN", "GAZP", "NVTK", "SNGS", "TATN",  # Роснефть, Газпром, НОВАТЭК, Сургутнефтегаз, Татнефть
+    "GMKN", "CHMF", "NLMK", "MAGN", "PLZL",  # Норникель, Северсталь, НЛМК, ММК, Полюс
+    "MTSS", "RTKM", "MGNT", "AFLT", "HYDR",  # МТС, Ростелеком, Магнит, Аэрофлот, РусГидро
+]
 
 
-DIVIDEND_STOCKS = ['PHOR', 'MTSS', 'CHMF', 'IRAO', 'TRNFP', 'HEAD', 'SNGS', 'BSPB', 'RTKM', 'BANEP']
+ADDITIONAL_DIVIDEND_STOCKS = [
+    "PHOR", "IRAO", "TRNFP", "HEAD", "BANEP",  # ФосАгро, Интер РАО, Транснефть, Хэдхантер, Башнефть
+]
 
 INDICES = [
     "IMOEX", "MOEXBMI",           # Рынок акций
@@ -28,7 +34,8 @@ INDICES = [
     "RGBITR",                    # ОФЗ с учётом купонов
 ]
 
-TICKERS = LIQUID_STOCKS + DIVIDEND_STOCKS + INDICES
+TICKERS = LIQUID_STOCKS + ADDITIONAL_DIVIDEND_STOCKS + INDICES
+
 
 def download_candles(ticker):
     market = "index" if ticker in INDICES else "shares/boards/TQBR"
@@ -38,7 +45,7 @@ def download_candles(ticker):
     while True: 
         params = urlencode({
             "from": "2019-01-01",
-            "till": "2025-12-31", 
+            "till": "2026-12-31", 
             "interval": 24, 
             "start": len(rows), 
             "iss.meta": "off"
